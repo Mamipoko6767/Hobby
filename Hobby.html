@@ -4,185 +4,519 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My hobby</title>
+  <title>Hooplify | Basketball Lifestyle</title>
+
   <style>
     * { box-sizing: border-box; }
+
     :root {
-  --bg: #F1F5FA;
-  --surface: #FFFFFF;
-  --ink: #172B4D;
-  --accent: #193B68;
-}
+      --bg: #F1F5FA;
+      --surface: #FFFFFF;
+      --ink: #172B4D;
+      --accent: #193B68;
+      --secondary: #6FA8E8;
+      --border: #DCE5F0;
+      --muted: #64748B;
+    }
+
     body {
       margin: 0;
       font-family: "Prompt", Tahoma, sans-serif;
-      line-height: 1.6;
+      line-height: 1.7;
       background: var(--bg);
       color: var(--ink);
+      transition: background 0.3s, color 0.3s;
     }
+
     header, main, footer {
-      max-width: 960px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 20px;
     }
+
+    h1, h2, h3 {
+      line-height: 1.3;
+    }
+
     h1, h2 { color: var(--accent); }
-    .card {
-      background: var(--surface);
-      padding: 16px;
-      border: 1px solid #e7dccd;
-      border-radius: 12px;
+
+    /* HEADER */
+
+    header {
+      padding-top: 25px;
     }
-    img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 12px;
+
+    .hero {
+      background: linear-gradient(135deg, #102442, #193B68, #315F91);
+      color: white;
+      padding: 55px 35px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
     }
+
+    .hero h1 {
+      color: white;
+      font-size: 48px;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      color: #DCEBFA;
+      margin: 10px 0 22px;
+    }
+
+    .hero-tag {
+      color: #9BC9FA;
+      font-size: 13px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
     nav {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      margin-top: 20px;
     }
+
     nav a {
-      color: var(--accent);
-      padding: 6px 14px;
-      border: 1px solid var(--accent);
+      color: white;
+      padding: 7px 15px;
+      border: 1px solid #8BAED1;
       border-radius: 999px;
       text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
     }
+
     nav a:hover {
-      background: var(--accent);
-      color: var(--surface);
+      background: white;
+      color: var(--accent);
     }
+
+    /* BUTTON */
+
+    .btn {
+      background: var(--secondary);
+      color: #102442;
+      border: 0;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #A4CCF5;
+      transform: translateY(-2px);
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      padding-top: 35px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-label {
+      color: var(--secondary);
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .section-heading {
+      margin-top: 3px;
+      margin-bottom: 18px;
+    }
+
+    .about-box {
+      background: var(--surface);
+      padding: 28px;
+      border-radius: 15px;
+      border-left: 5px solid var(--secondary);
+      border: 1px solid var(--border);
+      border-left-width: 5px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* TIPS CARDS */
+
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
-    @media (max-width: 600px) {
-      .cards { grid-template-columns: 1fr; }
-      nav { flex-direction: column; }
+
+    .card {
+      background: var(--surface);
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: 0.25s;
     }
-    .btn {
-      background: var(--accent);
-      color: var(--surface);
-      border: 0;
-      padding: 8px 16px;
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--secondary);
+      box-shadow: 0 8px 22px rgba(25, 59, 104, 0.10);
+    }
+
+    .card-number {
+      color: var(--secondary);
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .card h3 {
+      margin-top: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* HEIGHT PREDICTOR */
+
+    #bmi {
+      background: var(--surface);
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    #bmi label {
+      display: block;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    #bmi input,
+    #bmi select {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin-top: 6px;
+      padding: 11px;
+      border: 1px solid var(--border);
       border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
       font: inherit;
-      cursor: pointer;
     }
-    .hidden { display: none; }
+
+    #bmiResult {
+      font-weight: bold;
+      color: var(--accent);
+      margin-top: 18px;
+    }
+
+    /* GALLERY */
+
+    .gallery-box {
+      background: var(--surface);
+      padding: 15px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-box img {
+      display: block;
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .gallery-box p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* FAQ */
+
+    .faq-box {
+      background: var(--surface);
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .faq-box p {
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    /* DARK MODE */
+
     body.dark {
-  --bg: #101B2D;
-  --surface: #1C2B42;
-  --ink: #E8EFF8;
-  --accent: #6FA8E8;
-}
-    #bmi label { display: block; margin: 8px 0; }
-    #bmi input { font: inherit; padding: 6px 10px; width: 120px; }
+      --bg: #101B2D;
+      --surface: #1C2B42;
+      --ink: #E8EFF8;
+      --accent: #A9CCF2;
+      --secondary: #6FA8E8;
+      --border: #34465E;
+      --muted: #B1C0D3;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 700px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 35px 22px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      nav {
+        gap: 8px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      #bmi {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
-    <h1>Hooplify</h1>
-    <p>"More Than a Game, It's a Lifestyle."</p>
-    <button id="themeBtn" class="btn">สลับโหมดสี</button>
-    <p></p>
-    <nav>
-      <a href="#about">About Basketball</a>
-      <a href="#tips">Basketball Tips</a>
-      <a href="#bmi">Height Predictor</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#faq">Q & A</a>
-    </nav>
+    <div class="hero">
+      <div class="hero-tag">BASKETBALL COMMUNITY</div>
+
+      <h1>Hooplify.</h1>
+
+      <p>More Than a Game, It's a Lifestyle.</p>
+
+      <button id="themeBtn" class="btn">
+        สลับโหมดสี
+      </button>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#tips">Training Tips</a>
+        <a href="#bmi">Height Predictor</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#faq">Q & A</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="about">
-      <h2>Why I Love Basketball</h2>
-      <p>บาสเกตบอลเป็นกีฬาที่ผมชื่นชอบ เพราะนอกจากจะช่วยพัฒนาความแข็งแรงของร่างกายแล้ว ยังช่วยฝึกการทำงานเป็นทีม การตัดสินใจ และการแก้ไขปัญหาเฉพาะหน้า ผมชอบการฝึกทักษะต่าง ๆ เช่น การเลี้ยงลูก การชู้ต และการทำคะแนน</p>
-    </section>
 
-    <section id="tips">
-      <h2>Basketball Tips</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Improve Your Shooting</h3>
-          <p>ฝึกท่าชู้ตให้ถูกต้อง ทั้งการวางมือ การทรงตัว และการออกแรง เพื่อพัฒนาความแม่นยำ</p>
-        </article>
-        <article class="card">
-          <h3>Master Ball Handling</h3>
-          <p>ฝึกเลี้ยงลูกด้วยมือทั้งสองข้าง เพื่อเพิ่มความคล่องตัวและควบคุมลูกบาสได้ดีขึ้น</p>
-        </article>
-        <article class="card">
-          <h3>Play as a Team</h3>
-          <p>เรียนรู้การส่งบอล การเคลื่อนที่หาพื้นที่ว่าง และการสื่อสารกับเพื่อนร่วมทีม</p>
-        </article>
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="section-label">01 / INTRODUCTION</div>
+      <h2 class="section-heading">Why Basketball?</h2>
+
+      <div class="about-box">
+        <h3>More Than Just Basketball</h3>
+
+        <p>
+          บาสเกตบอลเป็นมากกว่ากีฬา แต่เป็นกิจกรรมที่ช่วยพัฒนาทั้งร่างกาย
+          ความคิด และการทำงานเป็นทีม ผมชื่นชอบการฝึกทักษะต่าง ๆ
+          ไม่ว่าจะเป็นการเลี้ยงบอล การชู้ต การป้องกัน
+          และการเล่นร่วมกับเพื่อนในสนาม
+          ทุกครั้งที่ลงสนามคือโอกาสในการพัฒนาตัวเองให้ดีขึ้น
+        </p>
       </div>
     </section>
 
-    <section id="bmi">
-      <h2>Height Predictor</h2>
-      <p>ลองประมาณความสูงเมื่อโตเต็มวัยจากความสูงของพ่อและแม่</p>
+    <!-- TIPS -->
 
-      <label>ส่วนสูงของพ่อ (เซนติเมตร)
+    <section id="tips">
+      <div class="section-label">02 / GET BETTER</div>
+      <h2 class="section-heading">Basketball Training Tips</h2>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-number">01</div>
+          <h3>Shooting</h3>
+          <p>
+            ฝึกท่าชู้ตให้ถูกต้อง ทั้งการวางมือ การทรงตัว
+            และการออกแรง เพื่อเพิ่มความแม่นยำในการทำคะแนน
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-number">02</div>
+          <h3>Ball Handling</h3>
+          <p>
+            ฝึกเลี้ยงบอลด้วยมือทั้งสองข้าง
+            พัฒนาการควบคุมลูกบอลและการเปลี่ยนทิศทาง
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-number">03</div>
+          <h3>Teamwork</h3>
+          <p>
+            ฝึกการส่งบอล การเคลื่อนที่หาพื้นที่ว่าง
+            และการสื่อสารเพื่อทำงานร่วมกับทีม
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HEIGHT PREDICTOR -->
+
+    <section id="bmi">
+      <div class="section-label">03 / TOOL</div>
+      <h2 class="section-heading">Height Predictor</h2>
+
+      <p>
+        ลองประมาณความสูงเมื่อโตเต็มวัย
+        โดยใช้ข้อมูลความสูงของพ่อและแม่
+      </p>
+
+      <label>
+        ส่วนสูงของพ่อ (เซนติเมตร)
         <input id="weight" type="number" placeholder="เช่น 175">
       </label>
 
-      <label>ส่วนสูงของแม่ (เซนติเมตร)
+      <label>
+        ส่วนสูงของแม่ (เซนติเมตร)
         <input id="height" type="number" placeholder="เช่น 160">
       </label>
 
-      <label>เพศ
-        <select id="gender" style="font: inherit; padding: 6px 10px;">
+      <label>
+        เพศ
+        <select id="gender">
           <option value="">เลือกเพศ</option>
           <option value="male">ชาย</option>
           <option value="female">หญิง</option>
         </select>
       </label>
 
-      <button id="bmiBtn" class="btn">คำนวณความสูง</button>
+      <button id="bmiBtn" class="btn">
+        Calculate Height
+      </button>
 
       <p id="bmiResult"></p>
 
-      <p>หมายเหตุ: ผลลัพธ์เป็นเพียงค่าประมาณทางพันธุกรรม ไม่ใช่ความสูงที่รับประกันว่าจะเป็นจริง ความสูงจริงยังขึ้นอยู่กับหลายปัจจัย เช่น พันธุกรรม โภชนาการ สุขภาพ และพัฒนาการ</p>
-    </section>
-    
-    <section id="gallery">
-      <h2>Basketball Gallery</h2>
-      <img src="https://images.unsplash.com/photo-1562552052-dbdd31c06339?fm=jpg&ixlib=rb-4.1.0&q=80&w=1200" alt="คนกำลังเล่นบาสเกตบอลกลางแจ้ง" width="480">
-      <p>Basketball is not just a game. It's a passion.</p>
+      <p style="font-size:12px; color:var(--muted);">
+        * ผลลัพธ์เป็นเพียงค่าประมาณจากพันธุกรรม
+        ไม่ใช่การรับประกันความสูงเมื่อโตเต็มวัย
+      </p>
     </section>
 
-    <section id="faq">
-      <h2>Basketball Q & A</h2>
-      <h3>ต้องมีพื้นฐานก่อนถึงจะเล่นบาสเกตบอลได้ไหม?</h3>
-      <button id="faqBtn" class="btn" aria-expanded="false">ดูคำตอบ</button>
-      <p id="faqAnswer" class="hidden">ไม่จำเป็นต้องมีพื้นฐานมาก่อน ทุกคนสามารถเริ่มต้นได้จากการฝึกเลี้ยงบอล การส่งบอล และการชู้ตอย่างสม่ำเสมอ สิ่งสำคัญคือความตั้งใจและการฝึกฝน</p>
+    <!-- GALLERY -->
+
+    <section id="gallery">
+      <div class="section-label">04 / MOMENTS</div>
+      <h2 class="section-heading">Basketball Gallery</h2>
+
+      <div class="gallery-box">
+        <img
+          src="https://images.unsplash.com/photo-1562552052-dbdd31c06339?fm=jpg&ixlib=rb-4.1.0&q=80&w=1200"
+          alt="สนามบาสเกตบอลและผู้เล่น"
+          width="480"
+        >
+
+        <p>
+          Every game is a new opportunity to improve.
+        </p>
+      </div>
     </section>
+
+    <!-- FAQ -->
+
+    <section id="faq">
+      <div class="section-label">05 / QUESTIONS</div>
+      <h2 class="section-heading">Basketball Q & A</h2>
+
+      <div class="faq-box">
+        <h3>ต้องมีพื้นฐานก่อนถึงจะเล่นบาสเกตบอลได้ไหม?</h3>
+
+        <button id="faqBtn" class="btn" aria-expanded="false">
+          ดูคำตอบ
+        </button>
+
+        <p id="faqAnswer" class="hidden">
+          ไม่จำเป็นต้องมีพื้นฐานมาก่อน
+          ทุกคนสามารถเริ่มต้นได้จากการฝึกเลี้ยงบอล
+          การส่งบอล และการชู้ตอย่างสม่ำเสมอ
+          สิ่งสำคัญคือความตั้งใจและการฝึกฝน
+        </p>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    <p>จัดทำโดย นายอนุ โสนุช ม.4/10 เลขที่ 24</p>
+    <p>HOOPLIFY | BASKETBALL LIFESTYLE</p>
+    <p>จัดทำโดย ชื่อ-สกุล ชั้น เลขที่</p>
   </footer>
+
   <script>
     const faqBtn = document.querySelector("#faqBtn");
     const faqAnswer = document.querySelector("#faqAnswer");
+
     faqBtn.addEventListener("click", function () {
-    faqAnswer.classList.toggle("hidden");
+      faqAnswer.classList.toggle("hidden");
+
+      const isHidden = faqAnswer.classList.contains("hidden");
+
+      faqBtn.setAttribute("aria-expanded", !isHidden);
+      faqBtn.textContent = isHidden ? "ดูคำตอบ" : "ซ่อนคำตอบ";
     });
+
     const themeBtn = document.querySelector("#themeBtn");
+
     themeBtn.addEventListener("click", function () {
       document.body.classList.toggle("dark");
     });
+
     const bmiBtn = document.querySelector("#bmiBtn");
     const weightInput = document.querySelector("#weight");
     const heightInput = document.querySelector("#height");
     const bmiResult = document.querySelector("#bmiResult");
+
     bmiBtn.addEventListener("click", function () {
       const weight = Number(weightInput.value);
       const height = Number(heightInput.value) / 100;
       const bmi = weight / (height * height);
+
       bmiResult.textContent = "BMI ของคุณคือ " + bmi.toFixed(1);
     });
 
@@ -202,17 +536,20 @@
         fatherHeight <= 0 ||
         motherHeight <= 0
       ) {
-        bmiResult.textContent = "กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง";
+        bmiResult.textContent =
+          "กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง";
         return;
       }
 
       let predictedHeight;
 
       if (gender === "male") {
-        predictedHeight = (fatherHeight + motherHeight + 13) / 2;
-      } 
+        predictedHeight =
+          (fatherHeight + motherHeight + 13) / 2;
+      }
       else {
-        predictedHeight = (fatherHeight + motherHeight - 13) / 2;
+        predictedHeight =
+          (fatherHeight + motherHeight - 13) / 2;
       }
 
       bmiResult.textContent =
@@ -221,5 +558,6 @@
 
     });
   </script>
+
 </body>
 </html>
